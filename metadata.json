@@ -1,0 +1,6 @@
+{
+  "name": "Your chats",
+  "description": "Una aplicación de mensajería en tiempo real con geolocalización para conectar con personas cercanas.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
