@@ -98,7 +98,7 @@ export default function Discover() {
   };
 
   return (
-    <div className="relative h-full w-full bg-gray-100">
+    <div className="relative w-full bg-gray-100" style={{ height: 'calc(100vh - 144px)' }}>
       {!myPos ? (
         <div className="flex flex-col items-center justify-center p-12 text-center">
           <div className="mb-4 animate-bounce rounded-full bg-blue-100 p-4 text-blue-500">
@@ -108,7 +108,7 @@ export default function Discover() {
           <p className="mt-2 text-sm text-gray-500">Por favor permite el acceso a la ubicación para ver personas cerca de ti.</p>
         </div>
       ) : (
-        <div className="h-full w-full">
+        <div className="h-full w-full relative">
           <MapContainer 
             center={myPos} 
             zoom={13} 
