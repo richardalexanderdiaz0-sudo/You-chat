@@ -6,7 +6,7 @@ import {
   createUserWithEmailAndPassword,
   updateProfile
 } from 'firebase/auth';
-import { auth, db } from '@/src/lib/firebase';
+import { auth, db, handleFirestoreError, OperationType } from '@/src/lib/firebase';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
 import { MessageSquare, Mail, Lock, User, LogIn } from 'lucide-react';
@@ -22,16 +22,20 @@ export default function Auth() {
 
   const handleUserCreation = async (user: any) => {
     const userRef = doc(db, 'users', user.uid);
-    const userSnap = await getDoc(userRef);
-    
-    if (!userSnap.exists()) {
-      await setDoc(userRef, {
-        uid: user.uid,
-        email: user.email,
-        displayName: user.displayName || name,
-        photoURL: user.photoURL || null,
-        createdAt: serverTimestamp(),
-      });
+    try {
+      const userSnap = await getDoc(userRef);
+      
+      if (!userSnap.exists()) {
+        await setDoc(userRef, {
+          uid: user.uid,
+          email: user.email,
+          displayName: user.displayName || name,
+          photoURL: user.photoURL || null,
+          createdAt: serverTimestamp(),
+        });
+      }
+    } catch (err: any) {
+      handleFirestoreError(err, OperationType.WRITE, `users/${user.uid}`);
     }
   };
 
